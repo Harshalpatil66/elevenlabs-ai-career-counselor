@@ -10,16 +10,12 @@
   <meta name="description"
     content="An AI-powered voice career counsellor. Explore your interests, understand your skills, and discover possible learning paths.">
 
+  <meta name="author" content="Harshal Patil">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script
-    src="https://unpkg.com/@elevenlabs/convai-widget-embed"
-    async
-    type="text/javascript">
-  </script>
 
   <style>
     :root {
@@ -211,6 +207,7 @@
       font-size: 13px;
       font-weight: 700;
       transition: transform .3s ease, background .3s ease;
+      cursor: pointer;
     }
 
     .button:hover {
@@ -256,7 +253,9 @@
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 18px;
       box-shadow: 0 30px 100px rgba(0,0,0,.3);
-      animation: cardFloat 7s ease-in-out infinite;
+      animation:
+        heroEnter 1s .18s cubic-bezier(.2,.7,.2,1) both,
+        cardFloat 7s 1.3s ease-in-out infinite;
     }
 
     @keyframes cardFloat {
@@ -312,13 +311,27 @@
       animation: wave 1.2s ease-in-out infinite alternate;
     }
 
-    .voice-visual span:nth-child(3n) { animation-delay: -.4s; }
-    .voice-visual span:nth-child(3n + 1) { animation-delay: -.8s; }
-    .voice-visual span:nth-child(4n) { animation-delay: -.2s; }
+    .voice-visual span:nth-child(3n) {
+      animation-delay: -.4s;
+    }
+
+    .voice-visual span:nth-child(3n + 1) {
+      animation-delay: -.8s;
+    }
+
+    .voice-visual span:nth-child(4n) {
+      animation-delay: -.2s;
+    }
 
     @keyframes wave {
-      from { height: 12px; opacity: .35; }
-      to { height: var(--height, 55px); opacity: .95; }
+      from {
+        height: 12px;
+        opacity: .35;
+      }
+      to {
+        height: var(--height, 55px);
+        opacity: .95;
+      }
     }
 
     .card-title {
@@ -336,11 +349,10 @@
     }
 
     .agent-widget {
-      padding: 14px;
+      padding: 18px;
       background: #22231e;
       border: 1px solid var(--line);
       border-radius: 12px;
-      min-height: 110px;
     }
 
     .widget-caption {
@@ -349,8 +361,7 @@
       margin-bottom: 14px;
     }
 
-    .agent-widget elevenlabs-convai {
-      display: block;
+    .agent-link {
       width: 100%;
     }
 
@@ -640,18 +651,20 @@
       transform: translateY(0);
     }
 
-    .delay-1 { transition-delay: .12s; }
-    .delay-2 { transition-delay: .24s; }
-    .delay-3 { transition-delay: .36s; }
+    .delay-1 {
+      transition-delay: .12s;
+    }
+
+    .delay-2 {
+      transition-delay: .24s;
+    }
+
+    .delay-3 {
+      transition-delay: .36s;
+    }
 
     .hero-copy {
       animation: heroEnter 1s cubic-bezier(.2,.7,.2,1) both;
-    }
-
-    .assistant-card {
-      animation:
-        heroEnter 1s .18s cubic-bezier(.2,.7,.2,1) both,
-        cardFloat 7s 1.3s ease-in-out infinite;
     }
 
     @keyframes heroEnter {
@@ -790,6 +803,7 @@
   <!-- Navigation -->
   <header class="container">
     <nav class="nav">
+
       <a href="#" class="brand">
         <span class="brand-mark">C.</span>
         CAREER COUNSELLOR
@@ -799,8 +813,16 @@
         <a href="#how-it-works">How it works</a>
         <a href="#programs">Learning paths</a>
         <a href="#about">About</a>
-        <a href="#assistant" class="nav-cta">Talk to assistant ↗</a>
+
+        <a
+          href="https://elevenlabs.io/app/talk-to?agent_id=agent_5701m9trf9mkfprbcemfdjzp1yry"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-cta">
+          Talk to assistant ↗
+        </a>
       </div>
+
     </nav>
   </header>
 
@@ -810,7 +832,10 @@
     <section class="container hero">
 
       <div class="hero-copy">
-        <div class="eyebrow">A different kind of career conversation</div>
+
+        <div class="eyebrow">
+          A different kind of career conversation
+        </div>
 
         <h1>
           Your next move<br>
@@ -825,35 +850,45 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#assistant" class="button button-primary">
+
+          <a
+            href="https://elevenlabs.io/app/talk-to?agent_id=agent_5701m9trf9mkfprbcemfdjzp1yry"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-primary">
             Start a conversation <span class="arrow">↗</span>
           </a>
 
           <a href="#how-it-works" class="button button-secondary">
             Explore the experience
           </a>
+
         </div>
 
         <p class="hero-note">
           Voice-powered career guidance · English · Hindi · Hinglish
         </p>
+
       </div>
 
-      <!-- Voice assistant -->
+      <!-- Voice assistant card -->
       <div class="assistant-card" id="assistant">
 
         <div class="card-top">
-          <span class="card-label">Your career companion</span>
+
+          <span class="card-label">
+            Your career companion
+          </span>
+
           <span class="online">
             <span class="online-dot"></span>
             Voice assistant
           </span>
+
         </div>
 
         <div class="voice-visual" aria-hidden="true">
-          <script>
-            // Decorative waveform bars are created below.
-          </script>
+
           <span style="--height:28px"></span>
           <span style="--height:48px"></span>
           <span style="--height:68px"></span>
@@ -876,9 +911,12 @@
           <span style="--height:45px"></span>
           <span style="--height:65px"></span>
           <span style="--height:30px"></span>
+
         </div>
 
-        <h2 class="card-title">Let's find your direction.</h2>
+        <h2 class="card-title">
+          Let's find your direction.
+        </h2>
 
         <p class="card-description">
           Tell the assistant a little about yourself.
@@ -886,11 +924,19 @@
         </p>
 
         <div class="agent-widget">
-          <p class="widget-caption">START YOUR VOICE CONVERSATION</p>
 
-          <elevenlabs-convai
-            agent-id="agent_5701m9trf9mkfprbcemfdjzp1yry">
-          </elevenlabs-convai>
+          <p class="widget-caption">
+            START YOUR VOICE CONVERSATION
+          </p>
+
+          <a
+            href="https://elevenlabs.io/app/talk-to?agent_id=agent_5701m9trf9mkfprbcemfdjzp1yry"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-primary agent-link">
+            Talk to Viraj ↗
+          </a>
+
         </div>
 
         <div class="card-foot">
@@ -899,37 +945,38 @@
         </div>
 
       </div>
+
     </section>
 
     <!-- Intro strip -->
     <section class="intro-strip">
+
       <div class="container strip-inner">
-        <span class="strip-label">A conversation built around you</span>
-        <span class="strip-item">01 / Your background</span>
-        <span class="strip-item">02 / Your interests</span>
-        <span class="strip-item">03 / Your next steps</span>
+
+        <span class="strip-label">
+          A conversation built around you
+        </span>
+
+        <span class="strip-item">
+          01 / Your background
+        </span>
+
+        <span class="strip-item">
+          02 / Your interests
+        </span>
+
+        <span class="strip-item">
+          03 / Your next steps
+        </span>
+
       </div>
+
     </section>
 
     <!-- How it works -->
     <section class="container section" id="how-it-works">
 
       <div class="section-heading reveal">
+
         <div>
-          <div class="section-kicker">The process</div>
-          <h2>Good guidance<br>starts with listening.</h2>
-        </div>
-
-        <p>
-          No complicated forms or long questionnaires.
-          Just a structured conversation to help you think
-          more clearly about your career.
-        </p>
-      </div>
-
-      <div class="process-grid">
-
-        <article class="process-card reveal">
-          <div class="process-number">01 / DISCOVER</div>
-          <h3>Start with you.</h3>
-          <p>
+          <div class="sect
