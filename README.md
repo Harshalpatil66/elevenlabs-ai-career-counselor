@@ -137,6 +137,8 @@ The documented conversation follows three main stages.
 
 A structured **8-page demonstration knowledge-base PDF** was prepared and integrated with the ElevenLabs agent.
 
+📄 **[View Knowledge Base PDF](knowledge-base/WS_Cube_Tech_AI_Career_Counsellor_Knowledge_Base.pdf)**
+
 ### Topics Covered
 
 1. Refund Policy
@@ -157,6 +159,16 @@ The document also establishes response boundaries to reduce unsupported claims a
 ## 📊 Dashboard and Analytics
 
 The ElevenLabs dashboard provides conversation monitoring and analytics.
+
+### Analysis Dashboard
+
+![Analysis Dashboard](assets/analysis-dashboard.png)
+
+### Conversation History and Testing
+
+![Conversation History](assets/conversation-history.png)
+
+These screenshots document the agent's evaluation criteria, data collection configuration, and conversation testing history.
 
 ### Initial Testing Snapshot
 
